@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>Random Joke:</h2>
+    <p id="joke">Loading...</p>
+
+    <script>
+      async function showJoke() {
+        let response = await fetch("https://official-joke-api.appspot.com/random_joke");
+        let data = await response.json();
+        document.getElementById("joke").textContent = data.setup + " - " + data.punchline;
+      }
+
+      showJoke();
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+
